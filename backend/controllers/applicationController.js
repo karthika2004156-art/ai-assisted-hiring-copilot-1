@@ -204,12 +204,6 @@ const updateApplicationStatus = asyncHandler(async (req, res) => {
     application.shortlistedBy = req.user.id;
     application.shortlistedAt = new Date();
   }
-  if (status === 'Hired') {
-    application.finalDecision = 'Hired';
-    application.hiredAt = new Date();
-  } else if (status === 'Rejected') {
-    application.finalDecision = 'Rejected';
-  }
   await application.save();
 
   await createNotification({
@@ -217,7 +211,7 @@ const updateApplicationStatus = asyncHandler(async (req, res) => {
     recipientEmail: application.candidateEmail,
     title: `Application Status Updated: ${status}`,
     message: `Your application for ${application.vacancyId?.title || 'the position'} is now ${status}.`,
-    type: status === 'Shortlisted' || status === 'Hired' ? 'DECISION' : 'INFO',
+    type: status === 'Shortlisted' ? 'DECISION' : 'INFO',
     relatedEntityType: 'Application',
     relatedEntityId: application._id.toString()
   });

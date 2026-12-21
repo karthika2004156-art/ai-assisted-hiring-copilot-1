@@ -51,12 +51,12 @@ const HomePage = () => {
     {
       icon: Users,
       title: 'Human-in-the-Loop Control',
-      desc: 'AI assists with scoring and question packs while HR, Interviewers, and Hiring Managers make every decision.'
+      desc: 'AI assists with scoring while HR makes every hiring decision—never black-box rejection.'
     },
     {
       icon: BarChart3,
-      title: 'Executive Recruitment Analytics',
-      desc: 'Real-time MongoDB pipeline metrics, time-to-hire insights, and exportable CSV/PDF reports.'
+      title: 'Screening Dashboard',
+      desc: 'View ranked candidate matches, explainable scores, and shortlist manually.'
     }
   ];
 
@@ -83,7 +83,7 @@ const HomePage = () => {
               Hire Faster with <span className="text-gradient-hero">Ethical, Transparent</span> AI
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E4E4E4] sm:text-lg">
-              Unify requisition approvals, privacy-first CV screening, structured technical interviews, and executive hiring decisions in one secure workspace.
+              Unify requisition approvals and privacy-first CV screening in one secure workspace.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link to="/careers" className="btn-primary px-7 py-3.5 text-base">
@@ -115,41 +115,41 @@ const HomePage = () => {
                 View All Roles <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
-          </RevealOnScroll>
+            </RevealOnScroll>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {featuredJobs.map((job, idx) => (
-              <RevealOnScroll key={job._id} delay={idx * 90}>
-                <Tilt3DCard maxTilt={4} className="h-full">
-                  <div className="card card-3d-hover flex h-full flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-[#E91D27]/25 bg-[#E91D27]/[0.07] px-3 py-0.5 text-xs font-semibold text-[#E91D27]">
-                          {job.department}
-                        </span>
-                        <span className="text-xs font-semibold text-[#747474]">{job.employmentType || 'Full-Time'}</span>
+            <div className="grid gap-6 md:grid-cols-3">
+              {featuredJobs.map((job, idx) => (
+                <RevealOnScroll key={job._id} delay={idx * 90}>
+                  <Tilt3DCard maxTilt={4} className="h-full">
+                    <div className="card card-3d-hover flex h-full flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full border border-[#E91D27]/25 bg-[#E91D27]/[0.07] px-3 py-0.5 text-xs font-semibold text-[#E91D27]">
+                            {job.department}
+                          </span>
+                          <span className="text-xs font-semibold text-[#747474]">{job.employmentType || 'Full-Time'}</span>
+                        </div>
+                        <h3 className="mt-3 text-lg font-bold text-[#000000]">{job.title}</h3>
+                        <p className="mt-2 line-clamp-2 text-sm text-[#747474]">{job.description || job.responsibilities}</p>
                       </div>
-                      <h3 className="mt-3 text-lg font-bold text-[#000000]">{job.title}</h3>
-                      <p className="mt-2 line-clamp-2 text-sm text-[#747474]">{job.description || job.responsibilities}</p>
-                    </div>
 
-                    <div className="mt-5 border-t border-[#E4E4E4] pt-4">
-                      <div className="mb-4 flex flex-wrap gap-3 text-xs text-[#747474]">
-                        <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-[#E91D27]" /> {job.location}</span>
-                        <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[#E91D27]" /> {job.experienceYears}+ yrs</span>
-                        <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5 text-[#E91D27]" /> {job.salaryRange}</span>
+                      <div className="mt-5 border-t border-[#E4E4E4] pt-4">
+                        <div className="mb-4 flex flex-wrap gap-3 text-xs text-[#747474]">
+                          <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-[#E91D27]" /> {job.location}</span>
+                          <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[#E91D27]" /> {job.experienceYears}+ yrs</span>
+                          <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5 text-[#E91D27]" /> {job.salaryRange}</span>
+                        </div>
+                        <Link to={`/apply/${job._id}`} className="btn-primary w-full">
+                          Apply Now <ArrowRight className="h-4 w-4" />
+                        </Link>
                       </div>
-                      <Link to={`/apply/${job._id}`} className="btn-primary w-full">
-                        Apply Now <ArrowRight className="h-4 w-4" />
-                      </Link>
                     </div>
-                  </div>
-                </Tilt3DCard>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </section>
-      )}
+                  </Tilt3DCard>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </section>
+        )}
 
       {/* Feature Pillars */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -158,7 +158,7 @@ const HomePage = () => {
             <span className="text-xs font-bold uppercase tracking-widest text-[#E91D27]">Platform Capabilities</span>
             <h2 className="mt-1 text-3xl font-bold text-[#000000]">Built for Enterprise Recruitment</h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-[#747474]">
-              Every workflow from vacancy requisition and approval to interview rubrics and offer letters operates with full auditability.
+              Vacancy requisition, approval, AI-powered CV screening, and manual shortlisting with full auditability.
             </p>
           </div>
         </RevealOnScroll>

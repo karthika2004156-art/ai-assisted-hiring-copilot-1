@@ -60,7 +60,7 @@ const AppRoutes = () => (
     {/* Protected Candidate Routes */}
     <Route
       element={
-        <ProtectedRoute>
+        <ProtectedRoute allowedRoles={['Candidate']}>
           <DashboardLayout />
         </ProtectedRoute>
       }
@@ -69,13 +69,23 @@ const AppRoutes = () => (
       <Route path="/candidate/profile" element={<CandidateProfilePage />} />
       <Route path="/candidate/applications" element={<MyApplicationsPage />} />
       <Route path="/candidate/tracking" element={<ApplicationTrackingPage />} />
+    </Route>
+
+    {/* Shared Account Security Route */}
+    <Route
+      element={
+        <ProtectedRoute allowedRoles={['Candidate', 'HR', 'Admin']}>
+          <DashboardLayout />
+        </ProtectedRoute>
+      }
+    >
       <Route path="/account/security" element={<AccountSecurityPage />} />
     </Route>
 
     {/* Protected HR / Admin / Staff Routes */}
     <Route
       element={
-        <ProtectedRoute allowedRoles={['HR', 'Admin', 'HiringManager', 'Management']}>
+        <ProtectedRoute allowedRoles={['HR', 'Admin']}>
           <DashboardLayout />
         </ProtectedRoute>
       }

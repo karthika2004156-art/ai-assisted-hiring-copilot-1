@@ -47,7 +47,7 @@ const RegisterPage = () => {
         </span>
         <h1 className="mt-3 text-2xl font-bold text-[#000000]">Create Candidate Account</h1>
         <p className="mt-1 text-sm text-[#747474]">
-          Register to submit applications, receive interview alerts, and track hiring progress.
+          Register to submit applications and track your hiring progress.
         </p>
 
         <div className="mt-5">

@@ -91,7 +91,7 @@ const buildMultipartCV = (fields, fileField, filename, fileBuf, mimeType) => {
     };
 
     const hrToken = await login('hr@surgeglobal.demo');
-    const mgmtToken = await login('management@surgeglobal.demo');
+    const adminToken = await login('admin@surgeglobal.demo');
     const candToken = await login('candidate@surgeglobal.demo');
 
     // FR01: Create Vacancy
@@ -112,7 +112,7 @@ const buildMultipartCV = (fields, fileField, filename, fileBuf, mimeType) => {
 
     // FR02: Approve & Publish Vacancy
     const appRes = await api(server, 'PUT', `/api/vacancies/${createdVacancyId}/status`, {
-      token: mgmtToken,
+      token: adminToken,
       body: { status: 'Approved', approvalComments: 'Approved for Q4 hiring' }
     });
     assert.strictEqual(appRes.status, 200);
@@ -167,10 +167,10 @@ const buildMultipartCV = (fields, fileField, filename, fileBuf, mimeType) => {
     assert.strictEqual(shortlistRes.status, 200);
     assert.strictEqual(shortlistRes.body.data.status, 'Shortlisted');
 
-    // Staff Provisioning & Role Update (Management/Admin)
+    // Staff Provisioning & Role Update (Admin)
     const staffEmail = `e2e.staff.${Date.now()}@surgeglobal.demo`;
     const staffRes = await api(server, 'POST', '/api/auth/users', {
-      token: mgmtToken,
+      token: adminToken,
       body: { name: 'E2E Staff', email: staffEmail, password: 'Password123!', role: 'HR', department: 'QA' }
     });
     assert.strictEqual(staffRes.status, 201);

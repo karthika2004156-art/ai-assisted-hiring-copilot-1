@@ -16,7 +16,7 @@ const ContactPage = () => {
     setSubmitting(true);
     setError('');
     try {
-      // Sprint 1: contact inquiry acknowledged locally (notifications API is Sprint 2)
+      // Contact inquiry acknowledged locally
       showToast('Your inquiry has been delivered to our Talent Team!');
       setSubmitted(true);
       setForm({ name: '', email: '', subject: '', message: '' });
@@ -43,7 +43,7 @@ const ContactPage = () => {
             </span>
             <h1 className="mt-4 text-2xl font-bold text-white">Contact Talent Acquisition</h1>
             <p className="mt-2 text-sm leading-relaxed text-[#E4E4E4]">
-              Questions about open positions, interview scheduling, or accessibility support? Send a direct message to our HR team.
+              Questions about open positions, applications, or accessibility support? Send a direct message to our HR team.
             </p>
           </div>
           <div className="relative z-10 mt-8 space-y-4 text-sm text-[#E4E4E4]">

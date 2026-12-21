@@ -1,4 +1,4 @@
-// Sprint 1: HR dashboard — vacancy & screening hub (reports/analytics are Sprint 2)
+// HR dashboard — vacancy, AI screening & shortlisting hub
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Briefcase, Users, Sparkles, ListChecks, ArrowRight } from 'lucide-react';

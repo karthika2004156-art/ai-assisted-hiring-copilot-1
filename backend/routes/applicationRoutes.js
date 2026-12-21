@@ -18,9 +18,9 @@ const { authorizeRoles } = require('../middleware/roleMiddleware');
 // Sprint 1: CV upload requires a logged-in candidate account (no upload before login)
 router.post('/', protect, uploadSingleCV, validateApplication, submitApplication);
 router.get('/my', protect, getMyApplications);
-router.get('/', protect, authorizeRoles('HR', 'HiringManager', 'Management', 'Admin', 'Interviewer'), getApplications);
+router.get('/', protect, authorizeRoles('HR', 'Admin'), getApplications);
 router.get('/:id', protect, getApplicationById);
 router.get('/:id/cv', protect, downloadApplicationCV);
-router.put('/:id/status', protect, authorizeRoles('HR', 'HiringManager', 'Management', 'Admin'), validateApplicationStatus, updateApplicationStatus);
+router.put('/:id/status', protect, authorizeRoles('HR', 'Admin'), validateApplicationStatus, updateApplicationStatus);
 
 module.exports = router;

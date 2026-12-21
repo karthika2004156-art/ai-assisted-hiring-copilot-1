@@ -22,6 +22,19 @@ const ApplicationFormPage = () => {
   const [error, setError] = useState('');
   const [selectedFile, setSelectedFile] = useState(null);
 
+  const {
+    register,
+    handleSubmit,
+    formState: { errors }
+  } = useForm({
+    defaultValues: {
+      candidateName: user?.name || '',
+      candidateEmail: user?.email || '',
+      phone: user?.phone || '',
+      coverLetter: ''
+    }
+  });
+
   // Require login before a candidate can access the CV upload form
   useEffect(() => {
     if (authLoading) return;
@@ -29,6 +42,15 @@ const ApplicationFormPage = () => {
       navigate('/login', { state: { from: location }, replace: true });
     }
   }, [authLoading, isAuthenticated, navigate, location]);
+
+  useEffect(() => {
+    if (authLoading || !isAuthenticated) return;
+    vacancyAPI
+      .getById(vacancyId)
+      .then((res) => setVacancy(res.data?.data))
+      .catch((err) => setError(err.response?.data?.message || 'Unable to load vacancy.'))
+      .finally(() => setLoading(false));
+  }, [vacancyId, authLoading, isAuthenticated]);
 
   if (authLoading) {
     return <LoadingSpinner label="Verifying session..." />;
@@ -61,27 +83,6 @@ const ApplicationFormPage = () => {
       </div>
     );
   }
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
-    defaultValues: {
-      candidateName: user?.name || '',
-      candidateEmail: user?.email || '',
-      phone: user?.phone || '',
-      coverLetter: ''
-    }
-  });
-
-  useEffect(() => {
-    vacancyAPI
-      .getById(vacancyId)
-      .then((res) => setVacancy(res.data?.data))
-      .catch((err) => setError(err.response?.data?.message || 'Unable to load vacancy.'))
-      .finally(() => setLoading(false));
-  }, [vacancyId]);
 
   const onSubmit = async (values) => {
     setError('');

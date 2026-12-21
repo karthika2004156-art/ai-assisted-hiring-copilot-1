@@ -17,11 +17,11 @@ const { validateVacancy, validateVacancyStatus } = require('../validators/vacanc
 const { protect, optionalProtect } = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
 
-router.post('/', protect, authorizeRoles('HR', 'HiringManager', 'Management', 'Admin'), validateVacancy, createVacancy);
+router.post('/', protect, authorizeRoles('HR', 'Admin'), validateVacancy, createVacancy);
 router.get('/', optionalProtect, getVacancies);
 router.get('/:id', optionalProtect, getVacancyById);
-router.put('/:id', protect, authorizeRoles('HR', 'HiringManager', 'Management', 'Admin'), updateVacancy);
-router.put('/:id/status', protect, authorizeRoles('Management', 'HiringManager', 'HR', 'Admin'), validateVacancyStatus, updateVacancyStatus);
-router.delete('/:id', protect, authorizeRoles('HR', 'Management', 'Admin'), deleteVacancy);
+router.put('/:id', protect, authorizeRoles('HR', 'Admin'), updateVacancy);
+router.put('/:id/status', protect, authorizeRoles('HR', 'Admin'), validateVacancyStatus, updateVacancyStatus);
+router.delete('/:id', protect, authorizeRoles('HR', 'Admin'), deleteVacancy);
 
 module.exports = router;

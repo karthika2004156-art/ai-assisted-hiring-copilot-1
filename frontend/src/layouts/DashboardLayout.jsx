@@ -12,7 +12,7 @@ const DashboardLayout = () => {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const navItems = DASHBOARD_NAVIGATION[user?.role] || DASHBOARD_NAVIGATION.Candidate;
+  const navItems = DASHBOARD_NAVIGATION[user?.role] || [];
 
   const handleLogout = () => {
     logout();

@@ -47,7 +47,7 @@ const PublicLayout = () => {
           <div className="hidden items-center gap-3 md:flex">
             {isAuthenticated ? (
               <>
-                <Link to={ROLE_DASHBOARD_MAP[user?.role] || '/candidate/dashboard'} className="btn-primary">
+                <Link to={ROLE_DASHBOARD_MAP[user?.role] || '/login'} className="btn-primary">
                   Dashboard <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button onClick={logout} className="btn-secondary">
@@ -97,7 +97,7 @@ const PublicLayout = () => {
               <div className="mt-2 flex flex-col gap-2 border-t border-[#E4E4E4] pt-3">
                 {isAuthenticated ? (
                   <Link
-                    to={ROLE_DASHBOARD_MAP[user?.role] || '/candidate/dashboard'}
+                    to={ROLE_DASHBOARD_MAP[user?.role] || '/login'}
                     onClick={() => setMobileOpen(false)}
                     className="btn-primary w-full"
                   >

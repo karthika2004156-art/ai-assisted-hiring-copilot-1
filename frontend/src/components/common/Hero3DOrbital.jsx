@@ -74,11 +74,11 @@ const Hero3DOrbital = () => (
           <p className="text-[#C6C6C6]">Protected Storage</p>
         </div>
         <div className="rounded-xl border border-[#F2F2F2]/10 bg-[#171717]/70 p-2.5 backdrop-blur-sm transition-colors duration-300 hover:border-[#E91D27]/60">
-          <p className="font-extrabold text-[#E91D27]">5 Portals</p>
+          <p className="font-extrabold text-[#E91D27]">3 Roles</p>
           <p className="text-[#C6C6C6]">Role-Isolated</p>
         </div>
         <div className="rounded-xl border border-[#F2F2F2]/10 bg-[#171717]/70 p-2.5 backdrop-blur-sm transition-colors duration-300 hover:border-[#E91D27]/60">
-          <p className="font-extrabold text-white">FR01–FR09</p>
+          <p className="font-extrabold text-white">FR01–FR05</p>
           <p className="text-[#C6C6C6]">Full Audit Trail</p>
         </div>
       </div>

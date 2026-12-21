@@ -65,7 +65,7 @@ const createStaffUser = asyncHandler(async (req, res) => {
   const exists = await User.findOne({ email: normalizedEmail });
   if (exists) return ApiResponse.error(res, 'Email already registered', 400);
 
-  const allowedRoles = ['Admin', 'Management', 'HR', 'HiringManager', 'Interviewer', 'Candidate'];
+  const allowedRoles = ['Admin', 'HR', 'Candidate'];
   const assignedRole = allowedRoles.includes(role) ? role : 'HR';
 
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -214,7 +214,7 @@ const updateStaffUser = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'You cannot deactivate your own active account', 400);
   }
 
-  const allowedRoles = ['Admin', 'Management', 'HR', 'HiringManager', 'Interviewer', 'Candidate'];
+  const allowedRoles = ['Admin', 'HR', 'Candidate'];
   if (role !== undefined) {
     if (!allowedRoles.includes(role)) {
       return ApiResponse.error(res, 'Invalid role specified', 400);

@@ -9,7 +9,7 @@ import ErrorAlert from '../../components/common/ErrorAlert';
 import surgeHeroWaveImg from '../../assets/images/surge-hero-wave.jpg';
 
 const LoginPage = () => {
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -28,7 +28,15 @@ const LoginPage = () => {
     try {
       const loggedUser = await login(values);
       showToast(`Welcome back, ${loggedUser.name}`);
-      navigate(ROLE_DASHBOARD_MAP[loggedUser.role] || '/candidate/dashboard');
+
+      const targetRoute = ROLE_DASHBOARD_MAP[loggedUser.role];
+      if (!targetRoute) {
+        setError('Your account role is not authorized to access this portal.');
+        await logout();
+        return;
+      }
+
+      navigate(targetRoute);
     } catch (err) {
       setError(err.response?.data?.message || err.response?.data?.error || 'Invalid email or password');
     } finally {
@@ -64,7 +72,7 @@ const LoginPage = () => {
           <div className="relative z-10 mt-8 space-y-2 rounded-xl border border-white/15 bg-[#171717]/75 p-4 text-xs text-[#E4E4E4] backdrop-blur-md">
             <p className="font-semibold text-white">Need an internal staff account?</p>
             <p className="text-[#C6C6C6]">
-              Internal staff accounts (HR, Interviewer, Hiring Manager, Management) are provisioned securely by your System Administrator or Management team.
+              Internal staff accounts (HR, Admin) are provisioned securely by your System Administrator.
             </p>
           </div>
         </div>

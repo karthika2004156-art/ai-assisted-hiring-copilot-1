@@ -22,27 +22,6 @@ const DEMO_USERS = [
     department: 'People & Talent'
   },
   {
-    name: 'Kasun Silva (Interviewer)',
-    email: 'interviewer@surgeglobal.demo',
-    password: 'Password123!',
-    role: 'Interviewer',
-    department: 'Engineering'
-  },
-  {
-    name: 'Dinesh Jayawardena (Hiring Manager)',
-    email: 'hiringmanager@surgeglobal.demo',
-    password: 'Password123!',
-    role: 'HiringManager',
-    department: 'Engineering'
-  },
-  {
-    name: 'Anushka Fernando (Management)',
-    email: 'management@surgeglobal.demo',
-    password: 'Password123!',
-    role: 'Management',
-    department: 'Executive'
-  },
-  {
     name: 'System Admin',
     email: 'admin@surgeglobal.demo',
     password: 'Password123!',
@@ -98,7 +77,7 @@ const seed = async () => {
   const hashedPassword = await bcrypt.hash('Password123!', 10);
 
   let hrUser = null;
-  let mgmtUser = null;
+  let adminUser = null;
 
   for (const u of DEMO_USERS) {
     let existing = await User.findOne({ email: u.email });
@@ -107,7 +86,7 @@ const seed = async () => {
       console.log(`Seeded user: ${u.email} (${u.role})`);
     }
     if (u.role === 'HR') hrUser = existing;
-    if (u.role === 'Management') mgmtUser = existing;
+    if (u.role === 'Admin') adminUser = existing;
   }
 
   for (const v of DEMO_VACANCIES) {
@@ -116,7 +95,7 @@ const seed = async () => {
       await Vacancy.create({
         ...v,
         createdBy: hrUser?._id,
-        approvedBy: v.status === 'Published' ? mgmtUser?._id : null,
+        approvedBy: v.status === 'Published' ? adminUser?._id : null,
         approvedAt: v.status === 'Published' ? new Date() : null
       });
       console.log(`Seeded vacancy: ${v.title} (${v.status})`);

@@ -3,6 +3,8 @@ import { useAuth } from '../hooks/useAuth';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { ROLE_DASHBOARD_MAP } from '../utils/constants';
 
+const ALLOWED_ROLES = ['Candidate', 'HR', 'Admin'];
+
 const ProtectedRoute = ({ allowedRoles, children }) => {
   const { isAuthenticated, user, loading } = useAuth();
 
@@ -18,8 +20,12 @@ const ProtectedRoute = ({ allowedRoles, children }) => {
     return <Navigate to="/login" replace />;
   }
 
+  if (!ALLOWED_ROLES.includes(user.role)) {
+    return <Navigate to="/login" replace />;
+  }
+
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to={ROLE_DASHBOARD_MAP[user.role] || '/'} replace />;
+    return <Navigate to={ROLE_DASHBOARD_MAP[user.role] || '/login'} replace />;
   }
 
   return children;

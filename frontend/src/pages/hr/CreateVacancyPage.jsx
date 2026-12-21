@@ -18,7 +18,7 @@ const CreateVacancyPage = () => {
     setError('');
     try {
       await vacancyAPI.create(payload);
-      showToast('Vacancy created and sent for Management / Hiring Manager approval.');
+      showToast('Vacancy created and sent for approval.');
       navigate('/hr/vacancies');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create vacancy.');

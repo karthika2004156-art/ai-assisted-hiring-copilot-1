@@ -46,6 +46,5 @@ module.exports = {
     preferredSkills: 0.20,
     experienceMatch: 0.10
   },
-  shortlistThreshold: 70,
-  interviewPassThreshold: 60
+  shortlistThreshold: 70
 };

@@ -54,7 +54,7 @@ const createVacancy = asyncHandler(async (req, res) => {
     details: { title: vacancy.title, department: vacancy.department }
   });
 
-  const approvers = await User.find({ role: { $in: ['Management', 'HiringManager'] }, isActive: true }).select('_id email');
+  const approvers = await User.find({ role: 'Admin', isActive: true }).select('_id email');
   await Promise.all(
     approvers.map((u) =>
       createNotification({
@@ -73,7 +73,7 @@ const createVacancy = asyncHandler(async (req, res) => {
 });
 
 const getVacancies = asyncHandler(async (req, res) => {
-  const isStaff = req.user && ['Admin', 'Management', 'HR', 'HiringManager', 'Interviewer'].includes(req.user.role);
+  const isStaff = req.user && ['Admin', 'HR'].includes(req.user.role);
   const filter = {};
 
   if (!isStaff) {
@@ -103,7 +103,7 @@ const getVacancyById = asyncHandler(async (req, res) => {
     .populate('approvedBy', 'name email');
   if (!vacancy) return ApiResponse.error(res, 'Vacancy not found', 404);
 
-  const isStaff = req.user && ['Admin', 'Management', 'HR', 'HiringManager', 'Interviewer'].includes(req.user.role);
+  const isStaff = req.user && ['Admin', 'HR'].includes(req.user.role);
   if (!isStaff && vacancy.status !== 'Published') {
     return ApiResponse.error(res, 'Vacancy not available', 404);
   }
@@ -151,10 +151,10 @@ const updateVacancyStatus = asyncHandler(async (req, res) => {
   const vacancy = await Vacancy.findById(req.params.id).populate('createdBy', 'email name');
   if (!vacancy) return ApiResponse.error(res, 'Vacancy not found', 404);
 
-  if (['Approved', 'Rejected'].includes(status) && !['Management', 'HiringManager', 'Admin'].includes(req.user.role)) {
-    return ApiResponse.error(res, 'Only Management, HiringManager, or Admin can approve or reject vacancies', 403);
+  if (['Approved', 'Rejected'].includes(status) && req.user.role !== 'Admin') {
+    return ApiResponse.error(res, 'Only an authorised approver (Admin) can approve or reject vacancies', 403);
   }
-  if (status === 'Published' && !['Approved', 'Published'].includes(vacancy.status) && !['Management', 'Admin'].includes(req.user.role)) {
+  if (status === 'Published' && !['Approved', 'Published'].includes(vacancy.status) && req.user.role !== 'Admin') {
     return ApiResponse.error(res, 'Vacancy must be approved before HR can publish it', 400);
   }
 

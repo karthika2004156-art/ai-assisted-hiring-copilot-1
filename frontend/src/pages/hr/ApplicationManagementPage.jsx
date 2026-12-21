@@ -105,7 +105,7 @@ const ApplicationManagementPage = () => {
         </select>
         <select className="input-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">All Statuses</option>
-          {['Applied', 'Screened', 'Shortlisted', 'OnHold', 'Hired', 'Rejected'].map((s) => (
+          {['Applied', 'Screened', 'Shortlisted', 'OnHold', 'Rejected'].map((s) => (
             <option key={s} value={s}>
               {s}
             </option>

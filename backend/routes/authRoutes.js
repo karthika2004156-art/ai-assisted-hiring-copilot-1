@@ -31,8 +31,8 @@ router.get('/me', protect, getProfile);
 router.put('/profile', protect, updateProfile);
 router.put('/change-password', protect, changePassword);
 
-router.get('/users', protect, authorizeRoles('Admin', 'Management', 'HR', 'HiringManager'), getUsers);
-router.post('/users', protect, authorizeRoles('Admin', 'Management'), validateRegister, createStaffUser);
-router.put('/users/:id', protect, authorizeRoles('Admin', 'Management'), updateStaffUser);
+router.get('/users', protect, authorizeRoles('Admin', 'HR'), getUsers);
+router.post('/users', protect, authorizeRoles('Admin'), validateRegister, createStaffUser);
+router.put('/users/:id', protect, authorizeRoles('Admin'), updateStaffUser);
 
 module.exports = router;

@@ -20,7 +20,7 @@ const VacancyApprovalPage = () => {
   const [comments, setComments] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const canApprove = ['Management', 'HiringManager', 'Admin'].includes(user?.role);
+  const canApprove = ['Admin'].includes(user?.role);
 
   const load = () => {
     setLoading(true);
@@ -50,7 +50,7 @@ const VacancyApprovalPage = () => {
     <div className="space-y-6">
       <PageHeader
         title="Vacancy Approval & Publishing"
-        subtitle="FR02: Management and Hiring Managers approve or reject requisitions; HR publishes approved roles."
+        subtitle="FR02: Authorised approvers review and approve/reject requisitions; HR publishes approved roles."
       />
 
       {vacancies.length === 0 ? (

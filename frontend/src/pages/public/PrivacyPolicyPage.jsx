@@ -29,7 +29,7 @@ const PrivacyPolicyPage = () => (
         <section className="space-y-2 rounded-2xl border border-[#E4E4E4] bg-[#FAFAFA] p-5 transition-colors duration-300 hover:border-[#E91D27]/35">
           <h2 className="text-lg font-bold text-[#000000]">3. Human-in-the-Loop Decisions</h2>
           <p className="text-sm text-[#747474]">
-            Our AI Copilot provides advisory skill explanations and interview question packs only. It never automatically shortlists, rejects, or selects candidates—every hiring decision remains strictly under human control.
+            Our AI Copilot provides advisory skill explanations only. It never automatically shortlists, rejects, or selects candidates—every hiring decision remains strictly under human control.
           </p>
         </section>
       </div>

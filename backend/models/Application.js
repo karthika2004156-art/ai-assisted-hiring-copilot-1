@@ -33,16 +33,9 @@ const applicationSchema = new mongoose.Schema({
   hrNotes: { type: String, default: '' },
   shortlistedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   shortlistedAt: { type: Date, default: null },
-  finalDecision: {
-    type: String,
-    enum: ['Pending', 'Hired', 'Rejected'],
-    default: 'Pending'
-  },
-  offerLetterText: { type: String, default: '' },
-  hiredAt: { type: Date, default: null },
   status: {
     type: String,
-    enum: ['Applied', 'Screened', 'Shortlisted', 'Rejected', 'OnHold', 'Hired'],
+    enum: ['Applied', 'Screened', 'Shortlisted', 'Rejected', 'OnHold'],
     default: 'Applied'
   }
 }, { timestamps: true });

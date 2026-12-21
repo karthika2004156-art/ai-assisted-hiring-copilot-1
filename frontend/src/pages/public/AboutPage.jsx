@@ -33,7 +33,7 @@ const AboutPage = () => (
             {[
               { icon: Globe2, title: 'Global Delivery Teams', text: 'Collaborate across engineering, AI, product design, and consulting hubs.' },
               { icon: Shield, title: 'Ethical AI Standards', text: 'Zero automated rejections—AI assists human panels with explainable insights.' },
-              { icon: Sparkles, title: 'Structured Interviews', text: 'Role-specific rubrics and competency assessments reduce interview bias.' },
+              { icon: Sparkles, title: 'Explainable Scoring', text: 'Every match score shows the evidence behind it—skills, experience, and education.' },
               { icon: Award, title: 'Growth Culture', text: 'Continuous mentorship, technical excellence, and transparent career paths.' }
             ].map(({ icon: Icon, title, text }) => (
               <Tilt3DCard key={title} maxTilt={4}>

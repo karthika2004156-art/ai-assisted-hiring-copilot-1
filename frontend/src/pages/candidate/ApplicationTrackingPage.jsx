@@ -8,7 +8,7 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import { formatDate } from '../../utils/formatters';
 
-const STAGES = ['Applied', 'Screened', 'Shortlisted', 'Hired'];
+const STAGES = ['Applied', 'Screened', 'Shortlisted'];
 
 const ApplicationTrackingPage = () => {
   const [apps, setApps] = useState([]);
@@ -42,7 +42,7 @@ const ApplicationTrackingPage = () => {
                   <StatusBadge status={app.status} />
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <div className="mt-6 grid grid-cols-3 gap-4">
                   {STAGES.map((stage, idx) => {
                     const completed = app.status !== 'Rejected' && (currentIdx >= idx || (app.status === 'OnHold' && idx <= 1));
                     return (
@@ -57,13 +57,6 @@ const ApplicationTrackingPage = () => {
                     );
                   })}
                 </div>
-
-                {app.offerLetterText && (
-                  <div className="mt-6 rounded-xl border border-[#E91D27]/25 bg-[#FAFAFA] p-4">
-                    <h4 className="text-sm font-bold text-[#E91D27]">Official Offer Letter</h4>
-                    <pre className="mt-2 whitespace-pre-wrap font-sans text-xs text-[#171717]">{app.offerLetterText}</pre>
-                  </div>
-                )}
               </div>
             );
           })}

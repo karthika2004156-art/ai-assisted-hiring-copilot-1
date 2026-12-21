@@ -1,4 +1,4 @@
-// Sprint 1: Candidate dashboard — applications only (interviews/notifications are Sprint 2)
+// Candidate dashboard — applications & screening progress
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Briefcase, FileText, ArrowRight } from 'lucide-react';

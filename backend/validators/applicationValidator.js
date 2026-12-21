@@ -1,7 +1,7 @@
 const ApiResponse = require('../utils/apiResponse');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VALID_APPLICATION_STATUSES = ['Applied', 'Screened', 'Shortlisted', 'Rejected', 'OnHold', 'Hired'];
+const VALID_APPLICATION_STATUSES = ['Applied', 'Screened', 'Shortlisted', 'Rejected', 'OnHold'];
 
 const validateApplication = (req, res, next) => {
   const { vacancyId, candidateName, candidateEmail } = req.body;
