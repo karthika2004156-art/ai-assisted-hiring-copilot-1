@@ -1,6 +1,6 @@
 # Surge Global — AI-Assisted Hiring Copilot
 
-An enterprise full-stack recruitment platform built on **Node.js, Express.js, MongoDB, React.js (Vite), and Tailwind CSS**. The existing `backend/` has been preserved, secured, and extended to cover all nine functional requirements (`FR01`–`FR09`), paired with a complete five-role React frontend (`frontend/`).
+An enterprise full-stack recruitment platform built on **Node.js, Express.js, MongoDB, React.js (Vite), and Tailwind CSS**. This Sprint 1 release implements the five core functional requirements (`FR01`–`FR05`) with role-isolated portals for **Candidate**, **HR**, and **Admin**.
 
 ---
 
@@ -10,14 +10,14 @@ An enterprise full-stack recruitment platform built on **Node.js, Express.js, Mo
 ai_assisted_hiring_copilot/
 ├── backend/                  # Preserved & updated Node.js/Express/MongoDB backend
 │   ├── config/               # database.js, multer.js (PDF/DOCX), aiConfig.js
-│   ├── controllers/          # auth, vacancy, application, screening, interview, feedback, dashboard, notification, report
+│   ├── controllers/          # auth, vacancy, application, screening
 │   ├── logs/                 # Centralized error log output
 │   ├── middleware/           # authMiddleware, roleMiddleware, uploadMiddleware, errorMiddleware
-│   ├── models/               # User, Vacancy, Application, Interview, Feedback, Notification, AuditLog
-│   ├── routes/               # 9 REST API route modules
-│   ├── services/             # emailService, notificationService, pdfService, reportService
-│   │   └── ai/               # cvParsing, anonymization, promptInjection, biasDetection, cvMatching, interviewQuestion, feedbackSummary, aiClient
-│   ├── tests/                # Unit, security, AI, and E2E FR01-FR09 verification tests
+│   ├── models/               # User, Vacancy, Application, Notification, AuditLog
+│   ├── routes/               # 4 REST API route modules (auth, vacancies, applications, screening)
+│   ├── services/             # emailService, notificationService
+│   │   └── ai/               # cvParsing, anonymization, promptInjection, biasDetection, cvMatching, aiClient
+│   ├── tests/                # Unit, security, AI, and E2E FR01-FR05 verification tests
 │   ├── uploads/cvs/          # Protected CV storage (never exposed statically)
 │   ├── utils/                # apiResponse, asyncHandler, generateToken, seedDemoData
 │   ├── validators/           # Request validation middleware
@@ -26,12 +26,12 @@ ai_assisted_hiring_copilot/
 │   ├── public/
 │   └── src/
 │       ├── assets/
-│       ├── components/       # common, dashboard, forms, tables, charts
+│       ├── components/       # common, dashboard, forms, tables
 │       ├── context/          # AuthContext, ToastContext
 │       ├── data/             # Role-based navigation config
 │       ├── hooks/            # useAuth, useToast
 │       ├── layouts/          # PublicLayout, DashboardLayout
-│       ├── pages/            # public, auth, candidate, hr, interviewer, hiring-manager, management
+│       ├── pages/            # public, auth, candidate, hr
 │       ├── routes/           # ProtectedRoute, AppRoutes
 │       ├── services/         # Centralized Axios API client (api.js)
 │       └── utils/            # constants, formatters
@@ -44,15 +44,11 @@ ai_assisted_hiring_copilot/
 
 | ID | Requirement | Key Implementation |
 |---|---|---|
-| **FR01** | Vacancy Creation | `POST /api/vacancies` (`HR`, `HiringManager`, `Management`, `Admin`) creates requisitions in `Pending` status with audit logging & approver notifications. |
-| **FR02** | Vacancy Approval & Publishing | `PUT /api/vacancies/:id/status` allows `Management` / `HiringManager` / `Admin` to approve/reject and `HR` to publish; public `GET /api/vacancies` only exposes `Published` roles. |
-| **FR03** | Candidate Applications | `POST /api/applications` accepts PDF & DOCX CVs (up to 5MB), validates fields, stores files privately outside static web paths, and emails confirmation. |
-| **FR04** | AI CV Screening | Extracts PDF/DOCX text, detects & sanitizes prompt injections, anonymizes PII, checks bias indicators, and produces explainable skill matching (`openai` or explicitly labelled `development-mock`). Never auto-shortlists or auto-rejects. |
-| **FR05** | HR Shortlisting | `PUT /api/applications/:id/status` enables human HR decisions (`Shortlisted`, `OnHold`, `Rejected`) with notes and candidate notifications. |
-| **FR06** | Interviews & Assessments | `POST /api/interviews` schedules panels and generates tailored AI interview question packs (`POST /api/interviews/:id/questions` to refresh). |
-| **FR07** | Feedback & Progression | `POST /api/feedback` records technical, communication, and culture-fit scores, and generates an AI feedback summary with pass/fail threshold evaluation. |
-| **FR08** | Final Hiring Decision | `PUT /api/interviews/:id/decision` records `Hired` or `Rejected` (by `HiringManager`, `Management`, or `Admin`), updates application status, and generates an employment offer letter. |
-| **FR09** | Notifications & Reports | Role-scoped notifications (`GET /api/notifications`), live KPIs (`GET /api/dashboard/stats`), hiring reports (`GET /api/reports/hiring`), and CSV/PDF/JSON exports (`GET /api/reports/export`). |
+| **FR01** | Vacancy Creation | `POST /api/vacancies` & `PUT /api/vacancies/:id` (`HR`, `Admin`) create and update requisitions in `Pending` status with audit logging & approver notifications. |
+| **FR02** | Vacancy Approval & Publishing | `PUT /api/vacancies/:id/status` allows `Admin` (authorised approver) to approve/reject and `HR` to publish; public `GET /api/vacancies` only exposes `Published` roles. |
+| **FR03** | Candidate Applications | `POST /api/applications` (authenticated `Candidate`) accepts PDF & DOCX CVs (up to 5MB), validates fields, stores files privately outside static web paths, and emails confirmation. |
+| **FR04** | AI CV Screening | Extracts PDF/DOCX text, detects & sanitizes prompt injections, anonymizes PII, checks bias indicators, and produces explainable skill matching (`gemini` / `openai` or explicitly labelled `development-mock`). Never auto-shortlists or auto-rejects. |
+| **FR05** | HR Shortlisting | `PUT /api/applications/:id/status` enables human HR decisions (`Shortlisted`, `OnHold`, `Rejected`) with notes and candidate status updates. |
 
 ---
 
@@ -61,7 +57,7 @@ ai_assisted_hiring_copilot/
 - **Protected CV Storage**: `/uploads` is **not** exposed as static files; CVs are downloaded solely via `GET /api/applications/:id/cv` with JWT verification, role/ownership checks, and `AuditLog` tracking.
 - **HTTP & Auth Hardening**: `helmet`, `cors`, `express-rate-limit` on `/api` and `/api/auth`, `bcryptjs` password hashing, JWT RBAC (`protect` + `authorizeRoles`), and centralized error handling.
 - **Untrusted CV Handling**: CV contents are sanitized for adversarial instructions (`promptInjectionService.js`), anonymized (`anonymizationService.js`), and delimited as untrusted candidate data when calling OpenAI.
-- **Explicit Mock Fallback**: When `OPENAI_API_KEY` is unavailable or `AI_MODEL_PROVIDER` is set to mock/rule-based, responses explicitly return `aiMode: "development-mock"` and `isMock: true`.
+- **Explicit Mock Fallback**: When no AI API key (`GEMINI_API_KEY` / `OPENAI_API_KEY`) is configured or `AI_MODEL_PROVIDER` is set to mock/rule-based, responses explicitly return `aiMode: "development-mock"` and `isMock: true`.
 
 ---
 
@@ -89,7 +85,7 @@ Preserve your existing `.env` credentials. Required keys:
 ```bash
 cd backend
 npm install
-npm run seed    # Seeds 6 demo role accounts and 3 sample vacancies
+npm run seed    # Seeds 3 demo role accounts and 3 sample vacancies
 npm start       # Starts Express server on http://localhost:5000
 ```
 
@@ -105,23 +101,16 @@ npm run dev     # Starts Vite dev server on http://localhost:5173
 |---|---|
 | Candidate | `candidate@surgeglobal.demo` |
 | HR | `hr@surgeglobal.demo` |
-| Interviewer | `interviewer@surgeglobal.demo` |
-| HiringManager | `hiringmanager@surgeglobal.demo` |
-| Management | `management@surgeglobal.demo` |
 | Admin | `admin@surgeglobal.demo` |
 
 ---
 
 ## API Reference Summary
 
-- **Auth**: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`, `GET /api/auth/profile`, `PUT /api/auth/profile`, `GET /api/auth/users`
+- **Auth**: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`, `GET /api/auth/profile`, `PUT /api/auth/profile`, `PUT /api/auth/change-password`, `GET /api/auth/users`, `POST /api/auth/users`, `PUT /api/auth/users/:id`
 - **Vacancies**: `GET /api/vacancies`, `GET /api/vacancies/:id`, `POST /api/vacancies`, `PUT /api/vacancies/:id`, `PUT /api/vacancies/:id/status`, `DELETE /api/vacancies/:id`
 - **Applications**: `POST /api/applications`, `GET /api/applications`, `GET /api/applications/my`, `GET /api/applications/:id`, `GET /api/applications/:id/cv`, `PUT /api/applications/:id/status`
 - **Screening**: `POST /api/screening/rescreen/:applicationId`, `GET /api/screening/vacancy/:vacancyId`, `POST /api/screening/batch/:vacancyId`
-- **Interviews**: `POST /api/interviews`, `GET /api/interviews`, `GET /api/interviews/:id`, `PUT /api/interviews/:id`, `POST /api/interviews/:id/questions`, `PUT /api/interviews/:id/feedback`, `PUT /api/interviews/:id/decision`
-- **Feedback**: `GET /api/feedback`, `POST /api/feedback`, `GET /api/feedback/:interviewId`
-- **Dashboard & Notifications**: `GET /api/dashboard/stats`, `GET /api/notifications`, `PUT /api/notifications/read-all`, `PUT /api/notifications/:id/read`
-- **Reports**: `GET /api/reports/hiring`, `GET /api/reports/export?format=csv|pdf|json`, `GET /api/reports/audit-logs`
 
 ---
 
@@ -132,6 +121,6 @@ npm run dev     # Starts Vite dev server on http://localhost:5173
   - `vacancy.test.js`
   - `application.test.js`
   - `screening.test.js`
-  - `securityAndAI.test.js` (AI anonymization, prompt-injection sanitization, bias flagging, skill extraction, question generation, feedback summarization, `/uploads` blocked at 404, protected endpoints return 401 when unauthenticated)
-- `backend`: `node tests/e2eFR.test.js` connected to MongoDB Atlas and passed end-to-end verification of `FR01` through `FR09` (vacancy creation, approval/publishing, PDF CV submission & AI screening without auto-shortlisting, protected CV download, HR shortlisting, interview scheduling, interviewer feedback, final hiring decision + offer letter generation, notifications, and JSON/CSV/PDF report exports).
-- `frontend`: `npm run build` (`vite build`) succeeded (`dist/` generated with 2123 modules transformed).
+  - `securityAndAI.test.js` (AI anonymization, prompt-injection sanitization, bias flagging, skill extraction, `/uploads` blocked at 404, protected endpoints return 401 when unauthenticated)
+- `backend`: `node tests/e2eFR.test.js` passed end-to-end verification of `FR01` through `FR05` (vacancy creation, approval/publishing, PDF CV submission & AI screening without auto-shortlisting, protected CV download, HR shortlisting, and staff provisioning).
+- `frontend`: `npm run build` (`vite build`) succeeded (`dist/` generated with 1697 modules transformed).
