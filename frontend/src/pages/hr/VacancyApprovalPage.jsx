@@ -66,7 +66,7 @@ const VacancyApprovalPage = () => {
                     <StatusBadge status={v.status} />
                   </div>
                   <p className="mt-1 text-xs text-[#747474]">
-                    {v.department} â€¢ {v.location} â€¢ {v.experienceYears}+ yrs â€¢ Skills: {(v.requiredSkills || []).join(', ')}
+                    {v.department} • {v.location} • {v.experienceYears}+ yrs • Skills: {(v.requiredSkills || []).join(', ')}
                   </p>
                   <p className="mt-2 text-sm text-[#747474]">{v.responsibilities}</p>
                   {v.approvalComments && (
@@ -76,14 +76,14 @@ const VacancyApprovalPage = () => {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#E4E4E4] pt-4">
-                <input
-                  className="input-field max-w-md"
-                  placeholder="Optional approval / review comment..."
-                  value={comments[v._id] || ''}
-                  onChange={(e) => setComments({ ...comments, [v._id]: e.target.value })}
-                />
                 {canApprove && v.status === 'Pending' && (
                   <>
+                    <input
+                      className="input-field max-w-md"
+                      placeholder="Optional approval / review comment..."
+                      value={comments[v._id] || ''}
+                      onChange={(e) => setComments({ ...comments, [v._id]: e.target.value })}
+                    />
                     <button onClick={() => updateStatus(v._id, 'Approved')} className="btn-success">
                       <CheckCircle2 className="h-4 w-4" /> Approve
                     </button>

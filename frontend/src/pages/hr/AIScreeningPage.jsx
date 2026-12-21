@@ -85,7 +85,12 @@ const AIScreeningPage = () => {
           </select>
         </div>
         <span className="rounded-full bg-[#F4F4F4] px-3 py-1 text-xs font-semibold text-[#171717]">
-          AI Engine: {data?.aiMode === 'openai' ? 'OpenAI API' : 'Development Mock (Rule-Based)'}
+          AI Engine:{' '}
+          {data?.aiMode === 'gemini'
+            ? 'Gemini AI'
+            : data?.aiMode === 'openai'
+              ? 'OpenAI API'
+              : 'Development Mock (Rule-Based)'}
         </span>
       </div>
 
@@ -127,7 +132,12 @@ const AIScreeningPage = () => {
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {(c.matchedRequiredSkills || []).map((s) => (
                       <span key={s} className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-[#059669]">
-                        âœ“ {s}
+                        ✓ {s}
+                      </span>
+                    ))}
+                    {(c.matchedPreferredSkills || []).map((s) => (
+                      <span key={`pref-${s}`} className="rounded-md bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
+                        + Preferred: {s}
                       </span>
                     ))}
                     {(c.missingRequiredSkills || []).map((s) => (
@@ -141,7 +151,7 @@ const AIScreeningPage = () => {
                     <div className="mt-3 flex items-center gap-2 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
                       <ShieldAlert className="h-4 w-4" />
                       Flagged: {c.promptInjectionDetected ? 'Prompt injection detected! ' : ''}
-                      {(c.biasFlags || []).join(' â€¢ ')}
+                      {(c.biasFlags || []).join(' • ')}
                     </div>
                   )}
                 </div>

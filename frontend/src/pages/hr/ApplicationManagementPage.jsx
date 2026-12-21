@@ -49,7 +49,7 @@ const ApplicationManagementPage = () => {
         </div>
       )
     },
-    { key: 'vacancy', header: 'Vacancy', render: (r) => r.vacancyId?.title || 'â€”' },
+    { key: 'vacancy', header: 'Vacancy', render: (r) => r.vacancyId?.title || '—' },
     {
       key: 'aiScore',
       header: 'AI Score',

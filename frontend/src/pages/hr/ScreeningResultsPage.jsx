@@ -20,7 +20,7 @@ const ScreeningResultsPage = () => {
 
   const columns = [
     { key: 'candidateName', header: 'Candidate', render: (r) => <span className="font-semibold text-[#171717]">{r.candidateName}</span> },
-    { key: 'vacancy', header: 'Role', render: (r) => r.vacancyId?.title || 'â€”' },
+    { key: 'vacancy', header: 'Role', render: (r) => r.vacancyId?.title || '—' },
     {
       key: 'aiScore',
       header: 'Match Score',
@@ -29,7 +29,7 @@ const ScreeningResultsPage = () => {
     {
       key: 'matched',
       header: 'Matched Skills',
-      render: (r) => (r.matchedRequiredSkills || []).join(', ') || 'â€”'
+      render: (r) => (r.matchedRequiredSkills || []).join(', ') || 'None'
     },
     {
       key: 'missing',
@@ -43,7 +43,7 @@ const ScreeningResultsPage = () => {
       header: 'Profile',
       render: (r) => (
         <Link to={`/hr/candidates/${r._id}`} className="text-xs font-semibold text-[#E91D27] hover:underline">
-          View Details â†’
+          View Details →
         </Link>
       )
     }

@@ -50,7 +50,7 @@ const CandidateProfileDetailPage = () => {
 
       <PageHeader
         title={app.candidateName}
-        subtitle={`${app.candidateEmail} â€¢ Applied for ${app.vacancyId?.title || 'Role'} on ${formatDateTime(app.createdAt)}`}
+        subtitle={`${app.candidateEmail} • Applied for ${app.vacancyId?.title || 'Role'} on ${formatDateTime(app.createdAt)}`}
         actions={
           <button onClick={handleDownloadCV} className="btn-primary">
             <Download className="h-4 w-4" /> Download Original CV
@@ -82,7 +82,7 @@ const CandidateProfileDetailPage = () => {
               </div>
               {app.promptInjectionDetected && <p className="mt-1 text-xs">{app.promptInjectionReason}</p>}
               {(app.biasFlags || []).map((f, idx) => (
-                <p key={idx} className="mt-1 text-xs">â€¢ {f}</p>
+                <p key={idx} className="mt-1 text-xs">• {f}</p>
               ))}
             </div>
           )}
@@ -98,18 +98,36 @@ const CandidateProfileDetailPage = () => {
         <div className="card space-y-4 p-6">
           <h3 className="text-base font-bold text-[#171717]">Extracted Profile</h3>
           <div className="space-y-2 text-sm">
-            <p><span className="font-semibold">Phone:</span> {app.phone || 'â€”'}</p>
-            <p><span className="font-semibold">Education:</span> {app.extractedInfo?.education || 'â€”'}</p>
+            <p><span className="font-semibold">Phone:</span> {app.phone || '—'}</p>
+            <p><span className="font-semibold">Education:</span> {app.extractedInfo?.education || '—'}</p>
             <p><span className="font-semibold">Experience:</span> {app.extractedInfo?.experienceYears ?? 0} years</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#747474]">Matched Required Skills</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {(app.matchedRequiredSkills || []).map((s) => (
-                <span key={s} className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-[#059669]">
-                  <CheckCircle2 className="h-3 w-3" /> {s}
-                </span>
-              ))}
+              {(app.matchedRequiredSkills || []).length > 0 ? (
+                app.matchedRequiredSkills.map((s) => (
+                  <span key={s} className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-[#059669]">
+                    <CheckCircle2 className="h-3 w-3" /> {s}
+                  </span>
+                ))
+              ) : (
+                <span className="text-xs text-[#747474]">None</span>
+              )}
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#747474]">Matched Preferred Skills</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {(app.matchedPreferredSkills || []).length > 0 ? (
+                app.matchedPreferredSkills.map((s) => (
+                  <span key={s} className="inline-flex items-center gap-1 rounded-md bg-sky-50 px-2 py-1 text-xs font-medium text-sky-700">
+                    <CheckCircle2 className="h-3 w-3" /> {s}
+                  </span>
+                ))
+              ) : (
+                <span className="text-xs text-[#747474]">None</span>
+              )}
             </div>
           </div>
           <div>

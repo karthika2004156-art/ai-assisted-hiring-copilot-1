@@ -61,7 +61,7 @@ const HRShortlistingPage = () => {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-[#747474]">
-                    {app.vacancyId?.title || 'Vacancy'} â€¢ {app.candidateEmail} â€¢ Advisory: {app.aiRecommendation}
+                    {app.vacancyId?.title || 'Vacancy'} • {app.candidateEmail} • Advisory: {app.aiRecommendation}
                   </p>
                   <p className="mt-2 text-sm text-[#171717]">{app.aiExplanation}</p>
                 </div>

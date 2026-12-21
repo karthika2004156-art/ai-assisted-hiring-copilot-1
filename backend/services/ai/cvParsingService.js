@@ -41,7 +41,9 @@ const extractStructuredCVInfo = (rawText = '') => {
   const lower = rawText.toLowerCase();
   const skills = COMMON_SKILLS.filter((skill) => lower.includes(skill.toLowerCase()));
 
-  const expMatch = rawText.match(/(\d+)\+?\s*(?:years?|yrs?)\s*(?:of\s*)?(?:experience|exp)/i);
+  const expMatch =
+    rawText.match(/(\d+)\+?\s*(?:years?|yrs?)\s*(?:of\s*)?(?:experience|exp)/i) ||
+    rawText.match(/experience\s*[:\-]?\s*(\d+)\+?\s*(?:years?|yrs?)/i);
   const experienceYears = expMatch ? Math.min(40, parseInt(expMatch[1], 10)) : 0;
 
   let education = 'Not specified';
