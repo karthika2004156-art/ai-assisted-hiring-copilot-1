@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #171717;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F2F2F2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C6C6C6;
+    border-radius: 9999px;
+    transition: background-color 0.25s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E91D27;
+  }
+}
+
+@layer components {
+  .perspective-3d {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Surge Global floating navbar multi-layer shadow */
+  .surge-nav-shadow {
+    box-shadow:
+      0px 29px 64px 0px rgba(79, 79, 79, 0.08),
+      0px 12px 24px 0px rgba(79, 79, 79, 0.05),
+      0px 2px 6px 0px rgba(23, 23, 23, 0.04);
+  }
+
+  /* Signature Surge Crimson Gradient Text (keeps legacy class name for full compatibility) */
+  .text-gradient-orange,
+  .text-gradient-surge {
+    background: linear-gradient(90deg, #E91D27 0%, #FF4D55 45%, #B5121B 75%, #E91D27 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 5.5s ease infinite;
+  }
+
+  .text-gradient-hero {
+    background: linear-gradient(90deg, #FFFFFF 0%, #FFD6D8 45%, #FF9EA3 75%, #FFFFFF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 6s ease infinite;
+  }
+
+  /* Signature Surge Global Primary CTA: Crimson #E91D27 -> Carbon #000000 with springy lift & light sweep */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#E91D27] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_22px_-6px_rgba(233,29,39,0.5)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#000000] hover:shadow-[0_14px_30px_-8px_rgba(0,0,0,0.45)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-[#E91D27];
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.25) 50%, transparent 80%);
+    transform: translateX(-135%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary:hover::after {
+    transform: translateX(135%);
+  }
+
+  .btn-primary svg {
+    transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  .btn-primary:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* Editorial Secondary Button: Crisp white + #E4E4E4 hairline border -> #171717 contrast */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#E4E4E4] bg-white px-4 py-2.5 text-sm font-semibold text-[#171717] shadow-[0_2px_8px_-4px_rgba(23,23,23,0.08)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#171717] hover:bg-[#171717] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(23,23,23,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Surge Glass Pill Button for dark/crimson hero backgrounds (matches surge.global .et_pb_button_0) */
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#F2F2F2]/20 bg-[#171717]/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white/40 hover:bg-[#171717]/80 hover:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)] active:translate-y-0;
+  }
+
+  /* Positive Action Button: Crisp Carbon / Emerald precision */
+  .btn-success {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(23,23,23,0.35)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#E91D27] hover:shadow-[0_12px_26px_-6px_rgba(233,29,39,0.45)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  /* Surge Global Swiss-Editorial Card: Clean #FFFFFF + 1px #E4E4E4 structural border */
+  .card {
+    @apply rounded-2xl border border-[#E4E4E4] bg-white text-[#171717] shadow-[0_10px_30px_-18px_rgba(23,23,23,0.12)] transition-all duration-300;
+  }
+
+  /* Springy Surge Hover Lift (cubic-bezier overshoot matching surge.global CTA cards) */
+  .card-3d-hover {
+    transition:
+      transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1),
+      border-color 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .card-3d-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(233, 29, 39, 0.45);
+    box-shadow:
+      0 24px 48px -18px rgba(23, 23, 23, 0.14),
+      0 6px 20px -10px rgba(233, 29, 39, 0.16);
+  }
+
+  /* Surge Dark Editorial Panel (#171717 carbon card matching Surge Careers & Tech cards) */
+  .glass-dark {
+    @apply border border-white/10 bg-[#171717] text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)];
+  }
+
+  /* Surge Global Capability Pill (rgba(23, 23, 23, 0.40) + subtle hairline border) */
+  .surge-pill-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-[#F2F2F2]/15 bg-[#171717]/45 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md;
+  }
+
+  /* Surge Global Crisp Form Input */
+.input-field {
+  @apply w-full rounded-lg border border-[#E4E4E4] bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#171717] placeholder-[#A2A2A2] transition-all duration-200 hover:border-[#C6C6C6] focus:border-[#E91D27] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#E91D27]/10;
+}
+
+  /* Surge Global Architectural Hairline Grid */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(228, 228, 228, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(228, 228, 228, 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Image hover editorial zoom + scrim */
+  .surge-img-zoom {
+    @apply transition-transform duration-700 ease-out group-hover:scale-105;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-page-enter,
+  .animate-orbit-slow,
+  .animate-orbit-slow-reverse,
+  .animate-pulse-glow,
+  .animate-hero-wave,
+  .animate-slide-up-fade,
+  .text-gradient-orange,
+  .text-gradient-surge,
+  .text-gradient-hero {
+    animation: none !important;
+  }
+}
